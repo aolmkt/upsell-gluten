@@ -472,28 +472,14 @@
     max-width: none;
     width: calc(100% + 4px);
     margin: 6px -7px 0;
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
   }
   .widget-bubble::before { display: none; }
   #hotmart-sales-funnel {
-    background: white;
+    background: transparent;
     min-height: 200px;
-  }
-  #hotmart-sales-funnel:empty::after {
-    content: 'Aquí carga el widget de Hotmart\A (botón, precio y "no gracias")';
-    white-space: pre;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 200px;
-    color: var(--wa-text-mute);
-    font-size: 11.5px;
-    font-weight: 500;
-    text-align: center;
-    line-height: 1.6;
-    padding: 0 20px;
   }
   .widget-time {
     text-align: right;
