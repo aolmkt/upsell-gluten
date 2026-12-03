@@ -705,11 +705,8 @@
         </div>
       </div>
 
-      <!-- Indicador de escritura -->
-      <div class="typing-bubble pre-reveal" id="typingBubble"></div>
-
       <!-- Widget de Hotmart -->
-      <div class="bubble bubble-in widget-bubble pre-reveal" id="widgetBubble">
+      <div class="bubble bubble-in widget-bubble" id="widgetBubble">
         <div class="widget-eyebrow">👇 Activa tu acceso</div>
         <div id="hotmart-sales-funnel"></div>
       </div>
@@ -718,80 +715,6 @@
     </div>
 
   </main>
-
-  <!-- Typing → notification → widget reveal -->
-  <script>
-    (function() {
-      var typing = document.getElementById('typingBubble');
-      var widget = document.getElementById('widgetBubble');
-
-      // Build the 3 dots inside the typing bubble
-      if (typing) {
-        typing.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
-      }
-
-      // Sonido de notificacion via Web Audio API
-      // No external asset, no permission, works after first gesture.
-      function playDing() {
-        try {
-          var Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return;
-          var ctx = new Ctx();
-          var now = ctx.currentTime;
-          function tone(freq, start, duration, peak) {
-            var osc = ctx.createOscillator();
-            var g = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.value = freq;
-            g.gain.setValueAtTime(0, now + start);
-            g.gain.linearRampToValueAtTime(peak, now + start + 0.012);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + start + duration);
-            osc.connect(g); g.connect(ctx.destination);
-            osc.start(now + start);
-            osc.stop(now + start + duration + 0.05);
-          }
-          // Sonido de dos tonos
-          tone(660, 0, 0.18, 0.20);
-          tone(990, 0.07, 0.22, 0.18);
-        } catch(e) {}
-      }
-
-      function vibrate() {
-        try {
-          if (navigator.vibrate) navigator.vibrate([35, 50, 35]);
-        } catch(e) {}
-      }
-
-      // Secuencia de revelado
-      function revealSequence() {
-        if (!typing || !widget) return;
-        // Show typing
-        typing.classList.remove('pre-reveal');
-        typing.classList.add('reveal-in');
-        setTimeout(function() {
-          // Hide typing
-          typing.classList.remove('reveal-in');
-          typing.classList.add('pre-reveal');
-          setTimeout(function() {
-            // Mostrar widget
-            widget.classList.remove('pre-reveal');
-            widget.classList.add('reveal-in');
-            playDing();
-            vibrate();
-          }, 320);
-        }, 2400);
-      }
-
-      // Start the reveal after the headline/video bubbles have settled (~1.2s after page load)
-      if (document.readyState === 'complete' || document.readyState === 'interactive') {
-        setTimeout(revealSequence, 1200);
-      } else {
-        document.addEventListener('DOMContentLoaded', function(){
-          setTimeout(revealSequence, 1200);
-        });
-      }
-    })();
-  </script>
 
   <!-- Reacciones flotantes -->
   <script>
