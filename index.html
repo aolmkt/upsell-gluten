@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.4"></script>
 <style>
   :root {
     --wa-green: #00A884;
@@ -19,8 +19,8 @@
     --wa-bubble-out: #D9FDD3;
     --wa-text: #111B21;
     --wa-text-soft: #3b4a54;
-    --wa-text-mute: #667781;
-    --wa-time: #667781;
+    --wa-text-mute: #5b6b75;
+    --wa-time: #5b6b75;
     --wa-read: #53BDEB;
     --wa-link: #027EB5;
     --green-cta: #1FCB4F;
@@ -30,6 +30,7 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid var(--wa-link); outline-offset: 2px; }
   html, body {
     background: #d9d2c5;
     color: var(--wa-text);
@@ -155,7 +156,7 @@
   .wa-verify svg { width: 9px; height: 9px; fill: white; }
   .wa-status {
     font-size: 12px;
-    color: rgba(255,255,255,0.85);
+    color: #ffffff;
     font-weight: 400;
     margin-top: 1px;
   }
@@ -287,7 +288,7 @@
     align-items: center;
     gap: 5px;
     background: rgba(0,0,0,0.6);
-    padding: 3px 7px 3px 6px;
+    padding: 3px 8px 3px 7px;
     border-radius: 4px;
     z-index: 3;
     pointer-events: none;
@@ -303,7 +304,8 @@
     50% { opacity: 0.4; }
   }
   .vsl-live-text {
-    font-size: 9.5px;
+    font-size: 11px;
+    line-height: 1.2;
     color: white;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -313,18 +315,19 @@
     position: absolute;
     top: 8px; right: 8px;
     background: rgba(0,0,0,0.6);
-    padding: 3px 7px;
+    padding: 3px 8px;
     border-radius: 4px;
-    font-size: 9.5px;
+    font-size: 11px;
+    line-height: 1.2;
     color: white;
     font-weight: 600;
     z-index: 3;
     pointer-events: none;
     display: flex;
     align-items: center;
-    gap: 3px;
+    gap: 4px;
   }
-  .vsl-viewers svg { width: 9px; height: 9px; fill: white; }
+  .vsl-viewers svg { width: 11px; height: 11px; fill: white; flex-shrink: 0; }
   /* Tap to unmute overlay */
   .vsl-overlay {
     position: absolute;
@@ -338,6 +341,11 @@
     cursor: pointer;
     z-index: 2;
     transition: opacity 0.25s ease;
+  }
+  .video-container:focus { outline: none; }
+  .vsl-overlay:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: -6px;
   }
   .vsl-overlay.hidden {
     opacity: 0;
@@ -363,7 +371,7 @@
   }
   .vsl-overlay-pill svg { width: 16px; height: 16px; fill: white; flex-shrink: 0; }
   .vsl-overlay-hint {
-    font-size: 11px;
+    font-size: 12px;
     color: white;
     font-weight: 600;
     text-shadow: 0 1px 4px rgba(0,0,0,0.6);
@@ -375,7 +383,7 @@
     justify-content: space-between;
     margin-top: 5px;
     padding: 0 4px;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--wa-time);
   }
   .video-meta .left {
@@ -499,42 +507,6 @@
   }
   .widget-time svg { width: 14px; height: 12px; fill: var(--wa-read); }
 
-  /* Typing indicator */
-  .typing-bubble {
-    align-self: flex-start;
-    background: var(--wa-bubble-in);
-    padding: 11px 14px 9px;
-    border-radius: 8px;
-    border-top-left-radius: 0;
-    box-shadow: 0 1px 1px rgba(0,0,0,0.08);
-    display: flex;
-    gap: 4px;
-    align-items: center;
-    margin: 4px 0;
-    position: relative;
-  }
-  .typing-bubble::before {
-    content: '';
-    position: absolute;
-    top: 0; left: -8px;
-    width: 8px; height: 13px;
-    background: var(--wa-bubble-in);
-    clip-path: polygon(100% 0, 0 0, 100% 100%);
-  }
-  .typing-dot {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: var(--wa-text-mute);
-    opacity: 0.4;
-    animation: typing 1.2s ease-in-out infinite;
-  }
-  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
-  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
-  @keyframes typing {
-    0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
-    30% { opacity: 1; transform: translateY(-3px); }
-  }
-
   /* Footer security note as system bubble */
   .system-line {
     align-self: center;
@@ -557,32 +529,12 @@
   .bottom-spacer { height: 16px; }
 
   /* Bubble entrance animation */
-  .bubble, .typing-bubble, .system-line, .date-pill {
+  .bubble, .system-line, .date-pill {
     animation: bubbleIn 0.35s ease-out backwards;
   }
   @keyframes bubbleIn {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* Pre-reveal state for typing + widget */
-  .pre-reveal {
-    opacity: 0;
-    transform: translateY(8px);
-    pointer-events: none;
-    max-height: 0;
-    overflow: hidden;
-    margin: 0 !important;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-    transition: opacity 0.3s ease, transform 0.3s ease, max-height 0.4s ease;
-  }
-  .typing-bubble.pre-reveal { padding: 0 !important; }
-  .reveal-in {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-    max-height: 2000px;
   }
 
   /* ---------- REACCIONES DEL VIDEO ---------- */
@@ -626,6 +578,15 @@
     85% { opacity: 1; }
     100% { opacity: 0; transform: translateY(-60px) translateX(var(--drift, 8px)); }
   }
+
+  /* ---------- MOVIMIENTO REDUCIDO ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .vsl-live-dot { animation: none; opacity: 1; }
+    .vsl-overlay-pill { animation: none; transform: none; }
+    .vsl-overlay { transition: none; }
+    .vsl-progress-fill { transition: none; }
+    .reactions-layer { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -639,7 +600,7 @@
 
     <!-- WA HEADER -->
     <header class="wa-header">
-      <svg class="wa-back" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+      <svg aria-hidden="true" class="wa-back" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
       <div class="wa-avatar">
         <img src="https://minioback.lavishcreative.com/typebot/public/workspaces/cm4oe1xs10000c353fx12er63/typebots/cm6z2ws9u000br1thfd47p8m1/hostAvatar?v=1739198118696" alt="Maria Aguero" />
       </div>
@@ -647,15 +608,15 @@
         <div class="wa-name">
           Maria Aguero
           <span class="wa-verify">
-            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
           </span>
         </div>
         <div class="wa-status">en línea</div>
       </div>
       <div class="wa-actions">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg>
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
       </div>
     </header>
 
@@ -667,20 +628,20 @@
       <!-- BURBUJA DE VIDEO -->
       <div class="bubble bubble-in video-bubble" id="videoBubble" style="animation-delay: 0.05s">
         <div class="video-container" id="videoContainer">
-          <video id="video" autoplay muted playsinline webkit-playsinline></video>
+          <video id="video" aria-label="Vídeo de presentación" autoplay muted playsinline webkit-playsinline></video>
 
           <div class="vsl-live">
             <span class="vsl-live-dot"></span>
             <span class="vsl-live-text">EN VIVO</span>
           </div>
           <div class="vsl-viewers">
-            <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z"/></svg>
             <span id="viewers-count">2,847</span>
           </div>
 
-          <div class="vsl-overlay" id="overlay">
+          <div class="vsl-overlay" id="overlay" role="button" tabindex="0">
             <div class="vsl-overlay-pill">
-              <svg viewBox="0 0 24 24">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.23v2.06A7 7 0 0 1 14 18.71v2.06a9 9 0 0 0 0-17.54z"/>
               </svg>
               <span>Toca para escuchar</span>
@@ -710,6 +671,7 @@
     (function() {
       var layer = document.getElementById('reactionsLayer');
       if (!layer) return;
+      var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
       var names = [
         // tradicionales
         'María', 'Carmen', 'Rosa', 'Patricia', 'Verónica', 'Adriana',
@@ -721,6 +683,7 @@
       var hearts = ['❤️', '🔥', '😍', '🥺', '🙌', '💚'];
 
       function spawn() {
+        if (motionQuery && motionQuery.matches) return;
         var el = document.createElement('div');
         el.className = 'reaction';
         var name = names[Math.floor(Math.random() * names.length)];
@@ -819,14 +782,31 @@
           });
         }
       }
-      function hideOverlay() { overlay.classList.add('hidden'); }
+      function hideOverlay() {
+        if (document.activeElement === overlay) {
+          container.setAttribute('tabindex', '-1');
+          container.focus({ preventScroll: true });
+        }
+        overlay.classList.add('hidden');
+        overlay.setAttribute('tabindex', '-1');
+        overlay.setAttribute('aria-hidden', 'true');
+        overlay.removeAttribute('role');
+      }
 
       // Real user taps always count as gestures
-      overlay.addEventListener('click', function(e) {
+      function onOverlayActivate(e) {
         e.stopPropagation();
         hasAttemptedUnmute = false;
         autoUnmuteGivenUp = false;
         tryUnmute(true);
+      }
+      overlay.addEventListener('click', onOverlayActivate);
+      overlay.addEventListener('keydown', function(e) {
+        if (overlay.classList.contains('hidden')) return;
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+          e.preventDefault();
+          onOverlayActivate(e);
+        }
       });
       container.addEventListener('click', function() {
         if (overlay.classList.contains('hidden')) return;
