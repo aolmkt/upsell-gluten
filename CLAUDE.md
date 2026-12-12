@@ -117,6 +117,9 @@ Per-page event name:
 - `plan7.html` → `Plan7View` / `Plan 7 Dias`
 - `gracias.html` → `GraciasView` / `Gracias`
 - `panza-calma.html` → `Up3View` / `Panza Calma 14 Dias` (no load)
+- `galletas-up1.html` → `GalletasUp1View` / `Galletas Up1 Sabores Secretos`
+- `galletas-club-a.html` → `GalletasClubAView` / `Galletas Club comprou Up1`
+- `galletas-club-b.html` → `GalletasClubBView` / `Galletas Club recusou Up1`
 - `panza-calma.html` → `Up3CTAView` / `Panza Calma 14 Dias` (quando la burbuja
   del widget se revela, no en el load; separa "no llegó al botón" de "llegó y
   no compró")
@@ -133,3 +136,11 @@ string no fonte.
 
 ## Branch
 Always develop on `claude/magical-mendel-K8BJz`.
+
+Funil das Galletas Navideñas, criado em 11/12/2026 (front de Natal, produto 9196247):
+- `galletas-up1.html`: Up1 Sabores Secretos (oferta "Upsell Galletas", US$7), VSL `brengrassy/up1-galletas`
+- `galletas-club-a.html`: Club pra quem comprou o Up1, mesma VSL v4 do `index.html`
+- `galletas-club-b.html`: Club pra quem recusou o Up1, VSL adaptada `brengrassy/Club-Galletas`
+
+As três clonam `index.html` (só vídeo e widget, sem bolha de texto). Mudam só título,
+pill do topo, `src` do vídeo e o evento do tracker.
