@@ -120,6 +120,7 @@ Per-page event name:
 - `galletas-up1.html` → `GalletasUp1View` / `Galletas Up1 Sabores Secretos`
 - `galletas-club-a.html` → `GalletasClubAView` / `Galletas Club comprou Up1`
 - `galletas-club-b.html` → `GalletasClubBView` / `Galletas Club recusou Up1`
+- `galletas-gracias.html` → `GalletasGraciasView` / `Gracias Galletas` (só view, nunca Purchase)
 - `panza-calma.html` → `Up3CTAView` / `Panza Calma 14 Dias` (quando la burbuja
   del widget se revela, no en el load; separa "no llegó al botón" de "llegó y
   no compró")
@@ -146,3 +147,5 @@ Não clonam o design de chat (WhatsApp) das outras: seguem o design da página d
 das Galletas (papel, faixa azul-lata, Young Serif + Instrument Sans em `fonts/`).
 O player (badge EN VIVO, contador, reações, overlay "Toca para escuchar" e o script de
 autoplay) é o mesmo do `index.html`. Mudam título, textos do topo, `src` do vídeo e evento.
+
+- `galletas-gracias.html`: obrigado do funil das Galletas, mesmo texto genérico de `gracias.html` no design das Galletas, estático, sem widget.
