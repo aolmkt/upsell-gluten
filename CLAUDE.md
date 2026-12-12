@@ -142,5 +142,7 @@ Funil das Galletas Navideñas, criado em 11/12/2026 (front de Natal, produto 919
 - `galletas-club-a.html`: Club pra quem comprou o Up1, mesma VSL v4 do `index.html`
 - `galletas-club-b.html`: Club pra quem recusou o Up1, VSL adaptada `brengrassy/Club-Galletas`
 
-As três clonam `index.html` (só vídeo e widget, sem bolha de texto). Mudam só título,
-pill do topo, `src` do vídeo e o evento do tracker.
+Não clonam o design de chat (WhatsApp) das outras: seguem o design da página de vendas
+das Galletas (papel, faixa azul-lata, Young Serif + Instrument Sans em `fonts/`).
+O player (badge EN VIVO, contador, reações, overlay "Toca para escuchar" e o script de
+autoplay) é o mesmo do `index.html`. Mudam título, textos do topo, `src` do vídeo e evento.
